@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useParams } from "wouter";
 import { useQuery } from "@tanstack/react-query";
-import { Play, Pause, Square, Volume2, VolumeX, Repeat, Loader2, SlidersHorizontal } from "lucide-react";
+import { Play, Pause, Square, Volume2, VolumeX, Repeat, Loader2, SlidersHorizontal, Download } from "lucide-react";
 import { api, stemUrl } from "@/api/client";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -292,15 +292,24 @@ export default function Player() {
                   <SlidersHorizontal className="w-4 h-4 text-muted-foreground" />
                   <span className="font-medium capitalize text-sm">{stem}</span>
                 </div>
-                <Button
-                  size="sm"
-                  variant={muted[stem] ? "destructive" : "secondary"}
-                  onClick={() => setMuted((m) => ({ ...m, [stem]: !m[stem] }))}
-                  className="h-7 text-xs font-mono"
-                >
-                  {muted[stem] ? <VolumeX className="w-3 h-3 mr-1" /> : <Volume2 className="w-3 h-3 mr-1" />}
-                  MUTE
-                </Button>
+                <div className="flex items-center gap-1">
+                  {(stem === "drums" || stem === "harmonic") && (
+                    <a href={stemUrl(id!, stem)} download={`${stem}.mp3`}>
+                      <Button size="sm" variant="ghost" className="h-7 w-7 p-0 text-muted-foreground hover:text-foreground">
+                        <Download className="w-3 h-3" />
+                      </Button>
+                    </a>
+                  )}
+                  <Button
+                    size="sm"
+                    variant={muted[stem] ? "destructive" : "secondary"}
+                    onClick={() => setMuted((m) => ({ ...m, [stem]: !m[stem] }))}
+                    className="h-7 text-xs font-mono"
+                  >
+                    {muted[stem] ? <VolumeX className="w-3 h-3 mr-1" /> : <Volume2 className="w-3 h-3 mr-1" />}
+                    MUTE
+                  </Button>
+                </div>
               </div>
               <div className="px-2">
                 <Slider

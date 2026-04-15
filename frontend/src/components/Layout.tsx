@@ -43,7 +43,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           })}
         </nav>
         <div className="p-4 border-t border-border">
-          <div className="text-xs text-muted-foreground font-mono">drum-separator v1.1</div>
+          <div className="text-xs text-muted-foreground font-mono">drum-separator v1.2</div>
         </div>
       </aside>
 
